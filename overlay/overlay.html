@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      overflow: hidden;
+      -webkit-user-select: none;
+    }
+    #pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      margin: 6px 10px;
+      border-radius: 20px;
+      background: rgba(20, 20, 24, 0.88);
+      color: #fff;
+      font: 500 14px -apple-system, BlinkMacSystemFont, sans-serif;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    #dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ff4d4d;
+      animation: pulse 1.1s ease-in-out infinite;
+    }
+    #dot.hidden { display: none; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+  </style>
+</head>
+<body>
+  <div id="pill">
+    <span id="dot"></span>
+    <span id="label">Listening…</span>
+  </div>
+  <script>
+    window.api.on('overlay-state', (text) => {
+      document.getElementById('label').textContent = text;
+      document.getElementById('dot').classList.toggle('hidden', text !== 'Listening…');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+{
+  "name": "flowdictate",
+  "version": "1.0.0",
+  "description": "Local, private dictation for macOS & Windows: hotkey \u2192 speak \u2192 text pasted at your cursor. Powered by whisper.cpp, no cloud, no API key.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --mac"
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.flozitzmann.flowdictate",
+    "productName": "FlowDictate",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "overlay/**",
+      "settings/**",
+      "assets/**",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "identity": null,
+      "extraResources": [
+        {
+          "from": "vendor/bin/whisper-cli",
+          "to": "bin/whisper-cli"
+        },
+        {
+          "from": "vendor/bin/keymon",
+          "to": "bin/keymon"
+        },
+        {
+          "from": "models/ggml-small.bin",
+          "to": "models/ggml-small.bin"
+        }
+      ],
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "FlowDictate transcribes your speech locally on this Mac.",
+        "LSUIElement": true
+      }
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "extraResources": [
+        {
+          "from": "vendor/bin",
+          "to": "bin",
+          "filter": [
+            "**/*.exe",
+            "**/*.dll"
+          ]
+        },
+        {
+          "from": "models/ggml-small.bin",
+          "to": "models/ggml-small.bin"
+        }
+      ]
+    }
+  }
+}
