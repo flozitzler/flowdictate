@@ -5,3 +5,4 @@ vendor/whisper.cpp/
 vendor/bin/
 *.log
 .DS_Store
+vendor/keymon
